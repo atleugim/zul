@@ -22,8 +22,9 @@ jobs:
       - id: files
         shell: bash
         run: |
-          # Without renames, a source file moved into docs/ still shows as removed from Zul/.
-          files="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+          # Without renames, a source file moved into docs/ still shows as removed from Zul/. With
+          # quotePath off, docs/français.md comes out as is, not quoted and escaped.
+          files="$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD)"
           echo "$files"
           docs='^([^/]+\.md|docs/.*|LICENSE|THIRD-PARTY-NOTICES|\.github/(ISSUE_TEMPLATE/.*|pull_request_template\.md))$'
           if grep -qvE "$docs" <<< "$files"; then code=true; else code=false; fi
